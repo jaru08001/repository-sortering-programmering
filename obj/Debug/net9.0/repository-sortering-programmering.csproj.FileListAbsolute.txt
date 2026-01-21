@@ -1,0 +1,14 @@
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/bin/Debug/net9.0/repository-sortering-programmering
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/bin/Debug/net9.0/repository-sortering-programmering.deps.json
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/bin/Debug/net9.0/repository-sortering-programmering.runtimeconfig.json
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/bin/Debug/net9.0/repository-sortering-programmering.dll
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/bin/Debug/net9.0/repository-sortering-programmering.pdb
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/repository-sortering-programmering.GeneratedMSBuildEditorConfig.editorconfig
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/repository-sortering-programmering.AssemblyInfoInputs.cache
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/repository-sortering-programmering.AssemblyInfo.cs
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/repository-sortering-programmering.csproj.CoreCompileInputs.cache
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/repository-sortering-programmering.dll
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/refint/repository-sortering-programmering.dll
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/repository-sortering-programmering.pdb
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/repository-sortering-programmering.genruntimeconfig.cache
+/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/Debug/net9.0/ref/repository-sortering-programmering.dll

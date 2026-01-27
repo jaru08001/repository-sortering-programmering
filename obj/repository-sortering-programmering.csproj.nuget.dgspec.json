@@ -1,26 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/repository-sortering-programmering.csproj": {}
+    "C:\\Github\\Repository\\Programmering\\C#\\repository-sortering-programmering\\repository-sortering-programmering.csproj": {}
   },
   "projects": {
-    "/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/repository-sortering-programmering.csproj": {
+    "C:\\Github\\Repository\\Programmering\\C#\\repository-sortering-programmering\\repository-sortering-programmering.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/repository-sortering-programmering.csproj",
+        "projectUniqueName": "C:\\Github\\Repository\\Programmering\\C#\\repository-sortering-programmering\\repository-sortering-programmering.csproj",
         "projectName": "repository-sortering-programmering",
-        "projectPath": "/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/repository-sortering-programmering.csproj",
-        "packagesPath": "/home/teknikprogrammet/.nuget/packages/",
-        "outputPath": "/home/teknikprogrammet/Dokument/GitHub/shoooooooooooooooooooot/repository-sortering-programmering/obj/",
+        "projectPath": "C:\\Github\\Repository\\Programmering\\C#\\repository-sortering-programmering\\repository-sortering-programmering.csproj",
+        "packagesPath": "C:\\Users\\jaru08001\\.nuget\\packages\\",
+        "outputPath": "C:\\Github\\Repository\\Programmering\\C#\\repository-sortering-programmering\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/teknikprogrammet/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\jaru08001\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
-          "/usr/lib64/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -39,7 +38,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.100"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net9.0": {
@@ -60,7 +59,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib64/dotnet/sdk/9.0.112/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.309/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

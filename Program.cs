@@ -10,25 +10,20 @@ class Program
 
         foreach (int size in sizes)
         {
-            // Samma data till båda algoritmerna
-            List<int> original = CreateList(size);
-            List<int> bubbleList = new List<int>(original);
-            List<int> mergeList = new List<int>(original);
-
+            Console.WriteLine("=================================");
             Console.WriteLine($"Antal tal: {size}");
 
-            // Bubble Sort
-            long bubbleTime = MeasureBubbleSort(bubbleList);
-            Console.WriteLine($"Bubble Sort: {bubbleTime} ms");
+            List<int> original = CreateList(size);
 
-            // Merge Sort
-            long mergeTime = MeasureMergeSort(mergeList);
-            Console.WriteLine($"Merge Sort: {mergeTime} ms\n");
+            Console.WriteLine($"Bubble Sort:    {BubbleSort(new List<int>(original))} ms");
+            Console.WriteLine($"Selection Sort: {SelectionSort(new List<int>(original))} ms");
+            Console.WriteLine($"Merge Sort:     {MergeSortTime(new List<int>(original))} ms");
+            Console.WriteLine($"Quick Sort:     {QuickSortTime(new List<int>(original))} ms");
         }
     }
 
     // ---------- Bubble Sort ----------
-    static long MeasureBubbleSort(List<int> list)
+    static long BubbleSort(List<int> list)
     {
         Stopwatch sw = Stopwatch.StartNew();
 
@@ -49,13 +44,36 @@ class Program
         return sw.ElapsedMilliseconds;
     }
 
+    // ---------- Selection Sort ----------
+    static long SelectionSort(List<int> list)
+    {
+        Stopwatch sw = Stopwatch.StartNew();
+
+        for (int i = 0; i < list.Count - 1; i++)
+        {
+            int minIndex = i;
+
+            for (int j = i + 1; j < list.Count; j++)
+            {
+                if (list[j] < list[minIndex])
+                    minIndex = j;
+            }
+
+            int temp = list[i];
+            list[i] = list[minIndex];
+            list[minIndex] = temp;
+        }
+
+        sw.Stop();
+        return sw.ElapsedMilliseconds;
+    }
+
     // ---------- Merge Sort ----------
-    static long MeasureMergeSort(List<int> list)
+    static long MergeSortTime(List<int> list)
     {
         Stopwatch sw = Stopwatch.StartNew();
         MergeSort(list, 0, list.Count - 1);
         sw.Stop();
-
         return sw.ElapsedMilliseconds;
     }
 
@@ -64,7 +82,6 @@ class Program
         if (left < right)
         {
             int middle = (left + right) / 2;
-
             MergeSort(list, left, middle);
             MergeSort(list, middle + 1, right);
             Merge(list, left, middle, right);
@@ -73,47 +90,67 @@ class Program
 
     static void Merge(List<int> list, int left, int middle, int right)
     {
-        int n1 = middle - left + 1;
-        int n2 = right - middle;
+        int[] temp = new int[right - left + 1];
+        int i = left, j = middle + 1, k = 0;
 
-        int[] L = new int[n1];
-        int[] R = new int[n2];
-
-        for (int i = 0; i < n1; i++)
-            L[i] = list[left + i];
-        for (int j = 0; j < n2; j++)
-            R[j] = list[middle + 1 + j];
-
-        int iL = 0, iR = 0, k = left;
-
-        while (iL < n1 && iR < n2)
+        while (i <= middle && j <= right)
         {
-            if (L[iL] <= R[iR])
-            {
-                list[k] = L[iL];
-                iL++;
-            }
+            if (list[i] < list[j])
+                temp[k++] = list[i++];
             else
+                temp[k++] = list[j++];
+        }
+
+        while (i <= middle)
+            temp[k++] = list[i++];
+
+        while (j <= right)
+            temp[k++] = list[j++];
+
+        for (int x = 0; x < temp.Length; x++)
+            list[left + x] = temp[x];
+    }
+
+    // ---------- Quick Sort ----------
+    static long QuickSortTime(List<int> list)
+    {
+        Stopwatch sw = Stopwatch.StartNew();
+        QuickSort(list, 0, list.Count - 1);
+        sw.Stop();
+        return sw.ElapsedMilliseconds;
+    }
+
+    static void QuickSort(List<int> list, int low, int high)
+    {
+        if (low < high)
+        {
+            int pivotIndex = Partition(list, low, high);
+            QuickSort(list, low, pivotIndex - 1);
+            QuickSort(list, pivotIndex + 1, high);
+        }
+    }
+
+    static int Partition(List<int> list, int low, int high)
+    {
+        int pivot = list[high];
+        int i = low - 1;
+
+        for (int j = low; j < high; j++)
+        {
+            if (list[j] < pivot)
             {
-                list[k] = R[iR];
-                iR++;
+                i++;
+                int temp = list[i];
+                list[i] = list[j];
+                list[j] = temp;
             }
-            k++;
         }
 
-        while (iL < n1)
-        {
-            list[k] = L[iL];
-            iL++;
-            k++;
-        }
+        int temp2 = list[i + 1];
+        list[i + 1] = list[high];
+        list[high] = temp2;
 
-        while (iR < n2)
-        {
-            list[k] = R[iR];
-            iR++;
-            k++;
-        }
+        return i + 1;
     }
 
     // ---------- Skapa lista ----------
@@ -130,107 +167,3 @@ class Program
         return list;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-
-class Program
-{
-    static void Main()
-    {
-        List<int> numbers = new List<int>();
-        Random random = new Random();
-
-        // Lägg till 100 slumpmässiga tal i listan
-        for (int i = 0; i < 10; i++)
-        {
-            numbers.Add(random.Next(1, 1000));
-        }
-        // Starta tidtagning
-        Stopwatch stopwatch = new Stopwatch();
-        stopwatch.Start();
-
-        // Bubble Sort
-        for (int i = 0; i < numbers.Count - 1; i++)
-        {
-            for (int j = 0; j < numbers.Count - 1; j++)
-            {
-                if (numbers[j] > numbers[j + 1])
-                {
-                    int temp = numbers[j];
-                    numbers[j] = numbers[j + 1];
-                    numbers[j + 1] = temp;
-                }
-            }
-        }
-
-        // Stoppa tidtagning
-        stopwatch.Stop();
-
-        Console.WriteLine($"\nTid för sortering: {stopwatch.ElapsedMilliseconds} ms");
-    }
-
-    static void PrintList(List<int> list)
-    {
-        foreach (int number in list)
-        {
-            Console.Write(number + " ");
-        }
-        Console.WriteLine();
-    }
-} */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-
-Stopwatch sw = new Stopwatch();
-
-int number = 1000;
-
-Random random = new Random();
-
-List<int> numbers = new List<int>();
-
-for (int i = 0; i < number; i++);
-
-numbers.Add(random.Next(1,100)); */
-
-

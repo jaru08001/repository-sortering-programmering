@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("repository-sortering-programmering")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f487ddcdc6c9fda6edc45d06c8c6e35a4ca8f63")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de0ccaae5f10a46477754591a4585104ccb6ef63")]
 [assembly: System.Reflection.AssemblyProductAttribute("repository-sortering-programmering")]
 [assembly: System.Reflection.AssemblyTitleAttribute("repository-sortering-programmering")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
